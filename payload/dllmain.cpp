@@ -166,12 +166,13 @@ static void runSource(const char* source, const char* chunk)
     std::vector<HANDLE> threads;
     suspendOthers(threads);
 
-    if (g_load_hooked_call(bytecode, bytecodeSize, chunk) == 0) {
+    const int loaded = o_load(g_L, chunk, bytecode, bytecodeSize, 0);
+    if (loaded == 0) {
         const int status = g_pcall(g_L, 0, 0, 0);
         if (status != 0) logf("[-] runtime error in %s (status %d)", chunk, status);
         else logf("[+] ran %s", chunk);
     } else {
-        logf("[-] load failed: %s", chunk);
+        logf("[-] load failed: %s (%d)", chunk, loaded);
     }
     g_settop(g_L, 0);
 
