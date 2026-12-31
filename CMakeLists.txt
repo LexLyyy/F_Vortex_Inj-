@@ -7,9 +7,10 @@ set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
 include(FetchContent)
 FetchContent_Declare(minhook
-    GIT_REPOSITORY https://github.com/TsudaKagehu/MinHook.git
+    GIT_REPOSITORY https://github.com
     GIT_TAG        master)
 FetchContent_MakeAvailable(minhook)
+
 
 add_subdirectory(injector)
 add_subdirectory(payload)
